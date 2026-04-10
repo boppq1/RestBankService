@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>Join Page</h1>
+<hr>
+
+이름: <input type="text" id="name"><br>
+아이디: <input type="text" id="username"><br>
+비밀번호: <input type="password" id="password"><br>
+역할: <select id="role">
+	<option value="MEMBER">MEMBER</option>
+	<option value="ADMIN">ADMIN</option>
+	</select><br>
+	<button type="button" onclick="join()" id="joinBtn">제출</button>
+	
+<script>
+
+const btn = document.getElementById('joinBtn');
+
+function join(){
+	
+	const username = document.querySelector("#username").value;
+	const name = document.querySelector("#name").value;
+	const pw = document.querySelector("#password").value;
+	const role = document.querySelector("#role").value;
+	
+		fetch('/join', {
+		
+		method: 'post',
+		headers : {
+			'Content-Type' : 'application/json'
+		},
+		body: JSON.stringify({
+			username : username, password : pw, name : name, role : role
+		})
+
+		})
+	    .then(response => {
+	        return response.json();
+	    })
+	    .then(result => {
+	        alert("회원가입 되었습니다! 로그인 페이지로 이동합니당 ㅎㅎ");
+	        location.href = "/loginForm";
+	    })
+	    .catch(error => {
+	        alert("오류가 발생했습니다!");
+	        location.href = "/joinForm";
+	    });
+	}
+
+</script>
+
+</body>
+</html>

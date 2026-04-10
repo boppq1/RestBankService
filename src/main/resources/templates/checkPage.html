@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Check Page</title>
+</head>
+<body>
+<h1>Check Page</h1>
+<hr>
+
+내 계좌 : <span id="account"></span><br>
+이름 : <span id="name"></span><br>
+잔액 : <span id="balance"></span><br>
+
+<h3>최근 거래 내역</h3>
+<table border="1">
+<thead>
+    <tr>
+        <th>보낸 사람</th>
+        <th>받는 사람</th>
+        <th>금액</th>
+        <th>거래 시간</th>
+    </tr>
+</thead>
+<tbody id="transList"></tbody>
+</table>
+
+<script>
+const token = localStorage.getItem("accessToken");
+
+fetch('/api/banking/check', {
+    headers : { 'Authorization' : 'Bearer ' + token }
+})
+.then(res => res.json())
+.then(data => {
+	document.querySelector("#account").innerText = data.accountNumber;
+    document.querySelector("#name").innerText = data.name;
+    document.querySelector("#balance").innerText = data.balance;	
+})
+.catch(err => {
+    console.log(err);
+    alert(err);
+    location.href = "/loginForm";
+});
+
+fetch('/api/banking/transactions', {
+    headers: { "Authorization": "Bearer " + token }
+})
+.then(res => res.json())
+.then(list => {
+    const listBody = document.getElementById("transList"); 
+    let html = "";
+
+    if (!list || list.length === 0) {
+        html = "<tr><td colspan='4'>거래 내역이 없습니다.</td></tr>";
+    } else {
+        list.forEach(tx => {
+            const date = new Date(tx.createdAt).toLocaleString();
+            html += `
+                <tr>
+                    <td>${tx.senderAccount}</td>
+                    <td>${tx.receiverAccount}</td>
+                    <td >${tx.amount.toLocaleString()}원</td>
+                    <td>${date}</td>
+                </tr>
+            `;
+        });
+    }
+    listBody.innerHTML = html;
+})
+.catch(err => console.log("거래 내역 에러:", err));
+</script>
+</body>
+</html>

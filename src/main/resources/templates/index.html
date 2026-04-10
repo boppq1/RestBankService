@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>Main Page</h1>
+<hr>
+
+<a href="/joinForm">회원가입</a><br>
+<a href="/loginForm">로그인</a><br>
+<a href="/announcement">공지사항</a><br>
+<h1>회원</h1>
+<p>은행 업무</p>
+<hr>
+
+<button onclick="deposit()">입금</button><br>
+<button onclick="transfer()">송금</button><br>
+<button onclick="checkPage()">거래 내역</button><br>
+</body>
+
+<script>
+const token = localStorage.getItem("accessToken");
+
+function deposit(){
+	  const token = localStorage.getItem("accessToken");
+
+	  fetch('/banking/depositAuth', {
+	    headers: {
+	      'Authorization': 'Bearer ' + token
+	    }
+	  })
+	  .then(res => {
+	    if (!res.ok) {
+	      throw new Error("NOT_AUTH");
+	    }
+	    return res.text();
+	  })
+	  .then(() => {
+	    location.href = "/api/banking/depositPage";
+	  })
+	  .catch(() => {
+	    alert("로그인 해 주세요!");
+	    location.href = "/loginForm";
+	  });
+	}
+	
+	
+function transfer(){
+	  const token = localStorage.getItem("accessToken");
+
+	  fetch('/banking/transferAuth', {
+	    headers: {
+	      'Authorization': 'Bearer ' + token
+	    }
+	  })
+	  .then(res => {
+	    if (!res.ok) {
+	      throw new Error("NOT_AUTH");
+	    }
+	    return res.text();
+	  })
+	  .then(() => {
+	    location.href = "/api/banking/transferPage";
+	  })
+	  .catch(() => {
+	    alert("로그인 해 주세요!");
+	    location.href = "/loginForm";
+	  });
+	}
+
+function checkPage(){
+	  const token = localStorage.getItem("accessToken");
+
+	  fetch('/banking/checkPageAuth', {
+	    headers: {
+	      'Authorization': 'Bearer ' + token
+	    }
+	  })
+	  .then(res => {
+	    if (!res.ok) {
+	      throw new Error("NOT_AUTH");
+	    }
+	    return res.text();
+	  })
+	  .then(() => {
+	    location.href = "/api/banking/checkPage";
+	  })
+	  .catch(() => {
+	    alert("로그인 해 주세요!");
+	    location.href = "/loginForm";
+	  });
+	}
+
+
+
+
+
+</script>
+
+
+
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>Deposit(입금) Page</h1>
+<hr>
+
+입금할 금액: <input type="text" id="amount"><button onclick="deposit()">입금</button>
+
+<script>
+function deposit(){
+	  const token = localStorage.getItem("accessToken");
+	  const amount = document.getElementById("amount").value;
+
+	  fetch('/api/banking/deposit', {
+	    method: 'POST',
+	    headers: {
+	      'Content-Type': 'application/json',
+	      'Authorization': 'Bearer ' + token
+	    },
+	    body: JSON.stringify({
+	      amount: amount
+	    })
+	  })
+	  .then(res => {
+	    if (!res.ok) throw new Error("UNAUTHORIZED");
+	    return res.text();
+	  })
+	  .then(data => {
+		console.log(data);
+	    alert("입금되었습니당!");
+	    location.href = "/";
+	  })
+	  .catch(err => {
+	    alert("로그인 필요 ㅡㅡ");
+	    location.href = "/loginForm";
+	  });
+	}
+
+</script>
+
+
+
+
+
+</body>
+</html>
